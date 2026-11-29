@@ -8,6 +8,7 @@ nivel1::nivel1(short int dif){
     }
     setdificultad(dif);
     objetivo=0;
+    ganchoActual=-1;
     jugador.setb(32);
     jugador.seta(32);
     jugador.setx(1200);

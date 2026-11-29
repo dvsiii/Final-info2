@@ -21,8 +21,8 @@ class nivel1: public nivel
     std::vector<bala*> balas;
     sherlock jugador;
     watson agente;
-    short int objetivo=0;
-    int ganchoActual=-1;
+    short int objetivo;
+    int ganchoActual;
 public:
     nivel1(short int dif);
     sherlock& getjugador();
