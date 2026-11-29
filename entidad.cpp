@@ -1,14 +1,9 @@
 #include "entidad.h"
-using namespace std;
 entidad::entidad(){
     posicion[0]=0;
     posicion[1]=0;
     hitbox[0]=0;
     hitbox[1]=0;
-    sprite="";
-}
-string entidad::getsprite(){
-    return sprite;
 }
 float entidad::gethitboxa(){
     return hitbox[1];
@@ -33,9 +28,6 @@ void entidad::setx(float x){
 }
 void entidad::sety(float y){
     posicion[1]=y;
-}
-void entidad::sets(string s){
-    sprite=s;
 }
 bool entidad::colision(entidad* otra){
     if(otra==nullptr){
