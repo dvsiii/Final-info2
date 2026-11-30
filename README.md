@@ -1,3 +1,74 @@
-Sherlock Holmes: Misterio en 2DVideojuego 2D de aventura, plataformas y deducción desarrollado en C++ con el framework Qt, inspirado en el universo de Sherlock Holmes y el Dr. Watson. El proyecto implementa programación orientada a objetos con separación entre capa lógica y capa gráfica, modelos físicos distribuidos entre niveles, un agente inteligente con aprendizaje, rasgos de personalidad dinámicos y manejo de excepciones.🎮 Descripción General y NivelesEl juego cuenta con dos niveles diferenciados en cámara, vista y mecánicas:Nivel 1: Recolección de Pistas (Plataformas con desplazamiento lateral)Protagonista: Sherlock Holmes (acompañado por el agente autónomo Watson).Objetivo: Recolectar las 6 pistas distribuidas por el mapa antes de que se agote el límite de tiempo (3 minutos).Niveles de dificultad (abstracción estructural):Fácil: Incorpora plataformas tipo ascensor que facilitan el recorrido vertical.Normal: Introduce plataformas móviles en múltiples ejes y una puerta bloqueada con temporizador cuyo botón debe ser activado mediante un disparo parabólico de Watson.Difícil: Combina plataformas móviles, la puerta temporizada y un sistema de ganchos (estáticos y en movimiento armónico) para balancearse como un péndulo.Nivel 2: Deducción en la Oficina (Vista cenital fija)Personaje jugable: Dr. Watson.Objetivo: Inspeccionar las 6 notas en el escritorio y ordenarlas correctamente en el tablero de investigación para resolver el caso y ganar la partida.Mecánica física: Movimiento en cuatro direcciones sobre un suelo con fricción cinética y colisiones con rebote elástico frente a los muebles y paredes de la oficina.🕹️ ControlesMenús y pantallas de estadoTecla / AcciónFunciónFlecha Arriba / Flecha AbajoNavegar entre opciones del menú y dificultadesEnter / Clic izquierdoConfirmar selección o avanzar pantallaEscVolver al menú anteriorNivel 1 (Sherlock & Watson)Tecla / AcciónFunciónA / D o ← / →Caminar hacia la izquierda / derecha (o impulsarse en el gancho)ShiftCorrerW o ↑Saltar / Soltarse del ganchoEAbrir menú de interacción con Watson1 (tras pulsar E)Pedir a Watson la ubicación de la pista más cercana2 (tras pulsar E)Activar modo de disparo de WatsonMouse + Clic izquierdoApuntar (previsualización parabólica) y dispararNivel 2 (Oficina de Investigación)Tecla / AcciónFunciónW / A / S / D o FlechasDesplazarse por la habitaciónShiftCorrerE (cerca del escritorio)Abrir visor de notasE (cerca del tablero)Abrir tablero de deducción1 - 6Leer una nota (escritorio) o seleccionar/intercambiar notas (tablero)EscCerrar escritorio o tablero🧠 Características Técnicas Destacadas1. Agente Inteligente (watson)La inteligencia de Watson está estructurada en las cuatro etapas clásicas de un agente autónomo:Percepción (percibir): Recibe desde nivel1 la posición actual de Sherlock y la referencia a la pista sin recolectar más cercana.Razonamiento (razonar): Evalúa la distancia respecto a Sherlock para decidir si permanecer quieto, caminar o correr tras él.Acción (actuar / pistacerca / disparar): Ejecuta el desplazamiento decidido, realiza disparos parabólicos bajo solicitud y entrega indicaciones sobre las pistas.Aprendizaje (aprender): Registra en memoria cuántas veces el jugador solicita ayuda sobre la misma pista y refina progresivamente sus respuestas:Primera consulta: Indica la dirección general (arriba/abajo, izquierda/derecha).Segunda consulta: Agrega la distancia aproximada en píxeles.Tercera consulta o más: Entrega las coordenadas exactas de la pista.2. Personalidad del Protagonista (sherlock)Sherlock posee dos rasgos dinámicos con ventajas y contrapartidas jugables:Eufórico: Se activa durante $8\text{ s}$ al recolectar una pista. Aumenta la potencia de su salto (velocidad vertical inicial de $-14.5$ frente a $-12.5$), pero reduce su velocidad horizontal al $70\%$ mientras procesa el hallazgo.Impulsivo: Se activa durante $4\text{ s}$ tras correr continuamente en el suelo durante $3\text{ s}$. Otorga un aumento de velocidad horizontal ($+2.5$), pero provoca deslizamiento por inercia al frenar (factor de desaceleración de $0.90$ por fotograma).3. Modelos Físicos DistribuidosNivel 1:Gravedad y caída libre en personaje (aceleración vertical constante por fotograma).Tiro parabólico en bala con proyección de trayectoria de 15 puntos en la mira.Péndulo simple amortiguado en sherlock al sujetarse de un gancho.Movimiento armónico simple y elíptico en pista y gancho.Nivel 2:Fricción cinética parametrizable (friccion = 0.85f) mediante aplicarFriccion(), evitando paradas instantáneas al soltar las teclas.Rebote elástico amortiguado parametrizable (restitucion = 0.6f) en resolverColision(), invirtiendo y reduciendo la velocidad en impactos contra muebles y paredes.4. Manejo de ExcepcionesEl proyecto separa la detección de errores en la capa lógica (throw) de su manejo seguro en la interfaz gráfica (try/catch con QMessageBox):std::runtime_error: Verifica la carga correcta de las hojas de sprites en MainWindow.std::invalid_argument: Valida que la dificultad recibida en nivel1 corresponda a un valor válido ($0$, $1$ o $2$).std::out_of_range: Protege el acceso al arreglo de notas en nivel2::seleccionar().🏗️ Arquitectura del ProyectoEl código mantiene desacoplada la lógica del juego respecto a la vista en Qt:Capa Lógica:entidad (clase base abstracta) $\rightarrow$ personaje (sherlock, watson), obstaculo (plataforma, puerta, gancho), pista, bala.nivel (clase base abstracta) $\rightarrow$ nivel1, nivel2.notas: Modelo de datos para el acertijo del Nivel 2.Uso de memoria dinámica (new/delete) y contenedores STL (std::vector, std::array).Capa Gráfica (GUI):MainWindow: Gestiona QGraphicsView, las escenas (QGraphicsScene), el bucle de actualización (QTimer), eventos de teclado/ratón, animaciones por spritesheets y el sistema de audio (QMediaPlayer y QAudioOutput).Recursos (recursos.qrc): Empaqueta imágenes, sprites, pantallas de controles y archivos de audio .mp3.⚙️ Requisitos y CompilaciónRequisitosCompilador C++ compatible con C++17 (GCC/MinGW o MSVC).Qt 6 (módulos Widgets y Multimedia).Qt Creator (recomendado) o CMake / qmake.Pasos para compilarClona este repositorio:git clone <URL-DEL-REPOSITORIO>
-cd <CARPETA-DEL-PROYECTO>
-Abre el archivo del proyecto (CMakeLists.txt o .pro) en Qt Creator.Selecciona tu kit de compilación de Qt 6.Compila y ejecuta el proyecto (Ctrl + R).📦 Entregables y EnlacesEjecutable: Disponible en la carpeta /release (o sección Releases del repositorio).Diagramas de Clases: Disponibles en el repositorio.Tráiler del videojuego: youtube.com/watch?v=VfyWk6CaPAw&feature=youtu.be Video de sustentación (YouTube): [[Agregar enlace aquí]](https://www.youtube.com/watch?v=mxCvDkdQeYw)🎵 Créditos de Audio y RecursosMúsica de menú: Mark Hutson - RetryMúsica de niveles: Justin Allan Arnold - Premonition In The ParkEfectos de sonido: hechos por mi Autor: David Castro Londoño
+# 🕵️‍♂️ Sherlock & Watson — Videojuego 2D en C++ y Qt
+
+Videojuego 2D de plataformas y deducción desarrollado en **C++** con **Qt (QGraphicsView / QGraphicsScene / Qt Multimedia)**. El jugador controla a Sherlock Holmes y al Dr. Watson a través de dos niveles con dinámicas diferenciadas para recolectar pistas y reconstruir el orden lógico de un caso.
+
+---
+
+## 🎮 Niveles y Dinámica de Juego
+
+### Nivel 1: Recolección en el Parque (Plataformas con scroll 2D)
+* **Objetivo:** Recolectar las **6 pistas** distribuidas en el mapa (`2400 x 1800`) antes de que finalice el límite de **3 minutos**.
+* **Personajes:** Controlas a **Sherlock**, acompañado por **Watson** como agente autónomo de apoyo (orientación hacia pistas y disparo parabólico).
+* **Niveles de dificultad:**
+  * **Fácil (`0`):** Plataformas verticales tipo ascensor para facilitar el recorrido.
+  * **Normal (`1`):** Plataformas móviles (horizontales, verticales y diagonales) y una puerta temporizada (30 s) que debe abrirse disparando a un botón con Watson.
+  * **Difícil (`2`):** Incorpora ganchos fijos y oscilatorios con física de péndulo, además de plataformas móviles y puerta temporizada.
+
+### Nivel 2: La Oficina (Vista cenital fija y acertijo lógico)
+* **Objetivo:** Controlar a **Watson** en la oficina (`800 x 600`), revisar las 6 notas en el escritorio y ordenarlas correctamente en el tablero (`1` a `6`) para resolver el caso.
+
+---
+
+## ⌨️ Controles
+
+| Contexto | Tecla / Acción | Función |
+| :--- | :--- | :--- |
+| **Menús** | `↑` / `↓` · `Enter` · `Esc` | Navegar opciones, confirmar o regresar |
+| **Nivel 1 (Sherlock)** | `A` / `D` o `←` / `→` | Caminar / impulsarse en el gancho |
+| **Nivel 1 (Sherlock)** | `Shift` | Correr |
+| **Nivel 1 (Sherlock)** | `W` o `↑` | Saltar / soltarse del gancho |
+| **Nivel 1 (Watson)** | `E` → `1` | Pedir ubicación de la pista más cercana |
+| **Nivel 1 (Watson)** | `E` → `2` + Clic izquierdo | Apuntar (mira parabólica) y disparar |
+| **Nivel 2 (Watson)** | `W` / `A` / `S` / `D` o Flechas | Moverse por la oficina (`Shift` para correr) |
+| **Nivel 2 (Interacción)** | `E` (cerca del mueble) | Abrir escritorio o tablero |
+| **Escritorio / Tablero** | `1` – `6` · `Esc` | Leer o intercambiar notas / salir |
+
+---
+
+## ⚙️ Arquitectura y Requisitos Técnicos
+
+* **POO y separación de capas:** Jerarquía propia independiente de Qt (`entidad`, `personaje`, `sherlock`, `watson`, `nivel`, `nivel1`, `nivel2`, `plataforma`, `pista`, `gancho`, `puerta`, `bala`, `notas`) separada de la interfaz gráfica (`MainWindow`). Uso de memoria dinámica (`new`/`delete`) y contenedores STL (`std::vector`, `std::array`).
+* **Modelos físicos distribuidos en ambos niveles:**
+  * *Nivel 1:* Gravedad en personajes, tiro parabólico en balas y predicción de trayectoria, péndulo amortiguado al sujetarse a los ganchos y movimiento oscilatorio en pistas y ganchos.
+  * *Nivel 2:* Fricción cinética parametrizable (`friccion = 0.85`) para desaceleración progresiva en el piso y rebote elástico suave (`restitucion = 0.6`) al colisionar con muebles y paredes.
+* **Agente inteligente (`watson`):** Estructurado en cuatro etapas explícitas:
+  1. `percibir()`: recibe la posición de Sherlock y la pista más cercana.
+  2. `razonar()`: evalúa distancias y decide el desplazamiento.
+  3. `actuar()`: ejecuta el movimiento o responde consultas.
+  4. `aprender()`: recuerda cuántas veces se consulta la misma pista para mejorar sus indicaciones (1ª consulta: dirección; 2ª: distancia aproximada en píxeles; 3ª+: coordenadas exactas).
+* **Personalidad del protagonista (`sherlock`):**
+  * *Eufórico* (8 s tras recoger una pista): aumenta la altura de salto (`-14.5` vs `-12.5`), pero reduce su velocidad horizontal (`70%`).
+  * *Impulsivo* (4 s tras correr 3 s seguidos): incrementa su velocidad (`+2.5`), pero al soltar la tecla se desliza por inercia al frenar.
+* **Manejo de excepciones:** Lanzamiento (`throw`) en la capa lógica y captura (`try`/`catch` con alertas `QMessageBox`) en `MainWindow`:
+  * `std::runtime_error`: fallo al cargar hojas de sprites.
+  * `std::invalid_argument`: dificultad fuera del rango `0..2` en `nivel1`.
+  * `std::out_of_range`: índice fuera del rango `0..5` al seleccionar notas en `nivel2`.
+* **Audio:** Música de fondo en bucle y efectos de sonido (salto y recolección de pistas) mediante `QMediaPlayer` y `QAudioOutput`.
+
+---
+
+## 🛠️ Requisitos y Compilación
+
+* **Compilador:** C++17 o superior
+* **Framework:** Qt 6 (módulos `Widgets` y `Multimedia`)
+* **IDE recomendado:** Qt Creator
+
+1. Abre la carpeta "ejecutable"
+2. Doble click sobre el archivo "Juego"
+---
+
+## 🎬 Multimedia y Autoría
+
+* **Tráiler:** (https://youtu.be/VfyWk6CaPAw)
+* **Video de sustentación (YouTube):** (https://youtu.be/mxCvDkdQeYw)
+* **Autor:** David Castro Londoño
