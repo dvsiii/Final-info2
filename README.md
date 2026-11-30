@@ -63,8 +63,16 @@ Videojuego 2D de plataformas y deducción desarrollado en **C++** con **Qt (QGra
 * **Framework:** Qt 6 (módulos `Widgets` y `Multimedia`)
 * **IDE recomendado:** Qt Creator
 
+Pasos para abrir el juego
+---
 1. Abre la carpeta "ejecutable"
 2. Doble click sobre el archivo "Juego"
+---
+Pasos para abrir el codigo
+---
+1. En QT dale en abrir un proyecto
+2. Selecciona el archivo CMakelist.txt
+3. Deja que QT lo configure
 ---
 
 ## 🎬 Multimedia y Autoría
