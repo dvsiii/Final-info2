@@ -80,3 +80,4 @@ Pasos para abrir el codigo
 * **Tráiler:** (https://youtu.be/VfyWk6CaPAw)
 * **Video de sustentación (YouTube):** (https://youtu.be/mxCvDkdQeYw)
 * **Autor:** David Castro Londoño
+* **Infrome:** Dentro del repositorio se llama "Juego final info 2.pdf", tambien estan los diagramas de clase
